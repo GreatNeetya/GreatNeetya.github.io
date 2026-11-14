@@ -168,6 +168,7 @@
     }
     .work-card:hover { transform: translateY(-3px); border-color: #b2b8ac; }
     .card-image { display: block; width: 100%; height: 190px; object-fit: cover; background: var(--blue); }
+    .card-image-placeholder { background: var(--blue); }
     .card-body { padding: 19px 20px 21px; }
     .card-meta { margin: 0 0 10px; color: var(--green); font-size: 9px; }
     .card-title { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.25; }
@@ -376,6 +377,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards &amp; Features</a>
+      <a href="#speaking">Speaking</a>
     </nav>
   </header>
 
@@ -390,18 +392,6 @@
       <div class="portrait-wrap">
         <img class="portrait" id="headshot" alt="Temporary portrait placeholder; replace with your headshot">
         <p class="portrait-caption">Hello! Nice to meet you :)</p>
-      </div>
-    </section>
-
-    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="section-kicker">Milestones</p><h2 id="timeline-title">Girl in Tech Timeline</h2></div>
-          <p class="section-note">Scroll to follow the journey →</p>
-        </div>
-        <div class="timeline-scroll" role="region" aria-label="Girl in Tech timeline" tabindex="0">
-          <div class="timeline-track" id="timeline-track"></div>
-        </div>
       </div>
     </section>
 
@@ -431,13 +421,36 @@
 
     <section class="section wrap" id="awards" aria-labelledby="awards-title">
       <div class="section-head">
-        <div><p class="section-kicker">A few meaningful moments</p><h2 id="awards-title">Awards &amp; Features</h2></div>
+        <div><p class="section-kicker">Some meaningful moments</p><h2 id="awards-title">Awards &amp; Features</h2></div>
       </div>
       <div class="awards-list" id="awards-list"></div>
     </section>
+
+    <section class="section wrap" id="speaking" aria-labelledby="speaking-title">
+      <div class="section-head">
+        <div><p class="section-kicker">Talks &amp; presentations</p><h2 id="speaking-title">Speaking</h2></div>
+        <div class="rail-controls" aria-label="Scroll speaking">
+          <button class="rail-button" type="button" data-scroll="speaking-rail" data-direction="-1" aria-label="Scroll speaking left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="rail-button" type="button" data-scroll="speaking-rail" data-direction="1" aria-label="Scroll speaking right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="speaking-rail" aria-label="Speaking cards"></div>
+    </section>
   </main>
 
-  <footer class="wrap"><span id="footer-name">Neetya Pujara</span><span>Made with care · <span id="footer-year"></span></span></footer>
+  <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">Milestones</p><h2 id="timeline-title">Timeline</h2></div>
+          <p class="section-note">Scroll to follow the journey →</p>
+        </div>
+        <div class="timeline-scroll" role="region" aria-label="Girl in Tech timeline" tabindex="0">
+          <div class="timeline-track" id="timeline-track"></div>
+        </div>
+      </div>
+    </section>
+
+  <footer class="wrap"><span id="footer-name">Neetya Pujara</span> <span id="footer-year"></span></span></footer>
 
   <script>
     // Edit this object to make the site yours. Add or remove items in each list as needed.
@@ -454,13 +467,14 @@
       projects: [
         { title: "Canadian Informatics Workshop Silver Medalist", description: "Selected for the one-week CIW at UWaterloo as one of the top-performing girls on the CCC and earned a Silver Plaque at the contest there.", image: "images/silverplaque.jpeg", alt: "CIW Silver Plaque", link: "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026CCCResults.pdf", label: "View results booklet" },
         { title: "CALICO - Global Silver Brick", description: "My team and I received Silver Brick as top 16% globally in the California Informatics Competiton.", image: "images/calicocertificate.png", alt: "CALICO Certificate", link: "https://calico.cs.berkeley.edu/", label: "Competition Details" },
-        { title: "Math Contest Honor Roll & School Medals", description: "Received COMC Certificate of Distinction, Pascal & Canadian Intermediate Math Contest School Medal & Certificate of Distinction, and Galois Contest Honor Roll on the 2026 CEMC Results Booklet based on performance on the contest.", image: "images/comc.png", alt: "Results Booklet 2026", link: "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026_FGH_Results.pdf", label: "Results Booklet 2026" }
+        { title: "Math Contest Honor Roll & School Medals", description: "Received COMC Certificate of Distinction, Pascal & Canadian Intermediate Math Contest School Medal & Certificate of Distinction, and Galois Contest Honor Roll on the 2026 CEMC Results Booklet based on performance on the contest.", image: "images/comc.png", alt: "Results Booklet 2026", link: "https://cemc.uwaterloo.ca/sites/default/files/documents/2026/2026_FGH_Results.pdf", label: "Galois Results Booklet 2026" },
+        { title: "CTMC Rising Star Trophy", description: "Our school math team won Rising Star Trophy at the YCDSB Canadian Math Team Contest.", image: "images/ctmcimg.jpg", alt: "CTMC Website", link: "https://cemc.uwaterloo.ca/contests/ctmc", label: "CTMC" }
       ],
       experience: [
         { title: "Google Maps Finds the Quickest Route in Seconds: Crazy Computing Power or Clever Algorithms?", description: "A Medium article outlining the Dijkstra algorithm, a common graph search concept in competitive programming, and its real-world application in navigation tools like Google Maps.", image: "images/dijkstra.png", alt: "Article", link: "http://medium.com/@neetyapujara/google-maps-finds-quickest-route-in-seconds-crazy-computing-power-or-clever-algorithms-6a5c0119554a", label: "Medium Article" },
         { title: "N-News for Freelance Journalists", description: "Final project for CS50 : Introduction to Computer Science course by Harvard University; the project is a full-stack platform built using Python, Flask, SQL, HTML, and CSS.", image: "images/nnews.jpeg", alt: "Video", link: "https://youtu.be/SJx0xNWRpjw", label: "Walk-Through" },
-        { title: "LiftHub - Technovation Global Quarter Finalist", description: "Built and pitched a Thunkable app for the Technovation Global program with my team - our project's aim is to increase visiblity of minority-owned businesses by allowing only those businesses to sign up on our website, and allow customers who care to browse from such businesses!", image: "images/technovationpitch.png", alt: "Pitching app at Technovation Toronto", link: "https://youtu.be/2NYFWnQxQy4", label: "Technovation Toronto Pitch Event - LinkedIn" },
-        { title: "Hackergal National Hackathon - Hack the Bias in AI Project", description: "Won the Hackergal National Hackathon with my project, Hack the Bias in AI, which interactively portrays the concept that AI is as fair as the data one feeds it.", image: "images/scratchproject.png", alt: "Hackergal Hackathon", link: "https://scratch.mit.edu/projects/1169007929", label: "Link to Project" },
+        { title: "LiftHub - Technovation Quarter Finalist", description: "Built and pitched a Thunkable app for the Technovation Global program with my team - our project's aim is to increase visiblity of minority-owned businesses by allowing only those businesses to sign up on our website, and allow customers who care to browse from such businesses!", image: "images/technovationpitch.png", alt: "Pitching app at Technovation Toronto", link: "https://youtu.be/2NYFWnQxQy4", label: "Technovation Toronto Pitch Event - LinkedIn" },
+        { title: "Hack the Bias In AI National Hackathon Winner", description: "Won the Hackergal National Hackathon with my project, Hack the Bias in AI, which interactively portrays the concept that AI is as fair as the data one feeds it.", image: "images/scratchproject.png", alt: "Hackergal Hackathon", link: "https://scratch.mit.edu/projects/1169007929", label: "Link to Project" },
         { title: "Ingredient Detective", description: "Computer vision application using a lightweight MobileNet machine learning model and TensorFlow.js to identify ingredients and use MealDB API to display recipes using that ingredient", image: "images/ingredientdetective.png", alt: "Ingredient Detective", link: "https://medium.com/@neetyapujara/exploring-image-classification-through-a-kitchen-problem-c2571141e05a", label: "Link to Project" },
         { title: "EthiScore - Technovation Mini-Hackathon Second Place", description: "My team and I won second place at the Technovation Mini Hackathon with our project EthiScore, an app for ethically concious customers, making it convenient for them to receive a 'score' for a product based on how ethically and sustainbly it is manufactured", image: "images/ethiscore.png", alt: "EthiScore Second Place", link: "https://youtu.be/9K6xbpxJDHw", label: "Technovation UWaterloo Hackathon Pitch" }
       ],
@@ -479,11 +493,18 @@
         { date: "2026 August", title: "Ran 4-Week Informatix Girls Bootcamp", image: "images/informatiximpact.png", alt: "Informatix Girls Bootcamp", description: "Designed and executed a month-long August bootcamp with a team of 10+ executives for 40+ girls across Canada to strengthen problem-solving and Python foundations" }
       ],
       awards: [
-        { date: "Jul 2024", title: "Recognition from Member of Parliament Newmarket-Aurora", image: "", link: "https://www.vanbynen.ca/newsletter/july-23rd-weekly-update/" },
-        { date: "Oct 2025", title: "Principal's List Honor (Top 10 Averages in School)", image: "" },
-        { date: "Nov 2025", title: "Newmarket Raymond Jay Twinney Memorial Youth Award", image: "", link: "https://www.newmarkettoday.ca/local-news/it-just-means-so-much-newmarket-recognizes-outstanding-citizens-with-awards-11542421" },
-        { date: "Oct 2026", title: "2x Highest Average in Math (Gr. 9 & 10)", image: "" },
-        { date: "Oct 2026", title: "Student of the Month (Compassion)", image: "", link: "https://www.instagram.com/ccstudentcouncil_/p/DfYI0oDxg5-/" }
+        { date: "Feb 2024", title: "UCMAS Blog - Speed, Accuracy & Victory!", image: "images/ucmasblog.png", link: "https://ucmas.ca/ucmas-competitions-speed-accuracy-and-victory/" },
+        { date: "Jul 2024", title: "Recognition from Member of Parliament Newmarket-Aurora", image: "images/memberOfParliamentRecognition.webp", link: "https://www.vanbynen.ca/newsletter/july-23rd-weekly-update/" },
+        { date: "Nov 2025", title: "Raymond Jay Twinney Memorial Youth Award", image: "images/yorkregionimg.webp", link: "https://www.yorkregion.com/news/newmarket-citizen-of-the-year-a-tireless-worker-for-health-care/article_4047e2d7-a238-53c5-98a5-529702399444.html" },
+        { date: "March 2026", title: "INSPIRE: Newmarket teen balances contests, mentoring with goal to close STEM gender gap", image: "images/newmarkettodaypic.jpg", link: "https://www.newmarkettoday.ca/inspire/inspire-newmarket-teen-balances-contests-mentoring-with-goal-to-close-stem-gender-gap-12046808" },
+        { date: "May 2026", title: "Hackergal Blog - 'I’m a Hackergal Ambassador'", image: "images/hackergalpic.jpg", link:"https://hackergal.org/im-a-hackergal-ambassador-heres-how-it-changed-my-life/" }
+      ],
+      speaking: [
+        { title: "Global Youth Gavel Club International Speech Contest", description: "Honored to represent U+ Toastmasters at the Global Youth Gavel Club International Speech Contest and delivered a speech on procrastination", image: "images/gavelig.jpeg", link: "https://www.instagram.com/uplus.community/p/DDiDJc5ztmv/" },
+        { title: "TEDx Speaker", description: "Spoke on 'Why Not You?', talking about my personal journey from being the only girl in my school's Coding Club to using that as my motivation to empower other girls in STEM!", image: "images/tedx.png", link: "https://lnkd.in/p/gpgBhst2" },
+        { title: "U+ Toastmasters & YRES Regional Speech Contest 2025", description: "Delighted to receive second place for my speech titled ‘Breaking the Glass Ceiling’", image: "images/utoastmastersspeech.jpeg", link: "https://www.upluscommunity.org/regionalspeechcontest" },
+        { title: "Newmarket Optimist Club Oratorical Contest 2026", description: "Grateful to win first place at the Newmarket Optimist Club Oratorical Contest 2026", image: "images/newmarketoptimist.jpg", link: "https://newmarketoptimists.club/" },
+        { title: "Newmarket Lions Club Effective Speaking Contest", description: "Honored to win third place at the Newmarket Lions Club Effective Speaking Contest", image: "images/newmarketlionsclub.jpeg", link: "https://www.newmarketlionsclub.com/effective-speaking/" }
       ]
     };
 
@@ -513,20 +534,23 @@
     function renderCards(items, railId) {
       document.getElementById(railId).innerHTML = items.map((item) => `
         <article class="work-card">
-          <a href="${safeHref(item.link)}" target="_blank" rel="noreferrer" aria-label="${item.label}: ${item.title}">
-            <img class="card-image" src="${item.image}" alt="${item.alt}" loading="lazy">
-          </a>
+          ${item.image
+            ? item.link
+              ? `<a href="${safeHref(item.link)}" target="_blank" rel="noreferrer" aria-label="${item.label || "View"}: ${item.title}"><img class="card-image" src="${item.image}" alt="${item.alt || item.title}" loading="lazy"></a>`
+              : `<img class="card-image" src="${item.image}" alt="${item.alt || item.title}" loading="lazy">`
+            : '<div class="card-image card-image-placeholder" aria-hidden="true"></div>'}
           <div class="card-body">
-            <p class="card-meta">${item.label}</p>
+            ${item.label ? `<p class="card-meta">${item.label}</p>` : ""}
             <h3 class="card-title">${item.title}</h3>
             <p class="card-description">${item.description}</p>
-            <a class="card-link" href="${safeHref(item.link)}" target="_blank" rel="noreferrer">Learn more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+            ${item.link ? `<a class="card-link" href="${safeHref(item.link)}" target="_blank" rel="noreferrer">Learn more <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></a>` : ""}
           </div>
         </article>`).join("");
     }
 
     renderCards(siteData.projects, "projects-rail");
     renderCards(siteData.experience, "experience-rail");
+    renderCards(siteData.speaking, "speaking-rail");
     document.getElementById("timeline-track").innerHTML = siteData.timeline.map((event, index) => `
       <article class="timeline-node">
         <div class="timeline-card" id="timeline-event-${index + 1}">
